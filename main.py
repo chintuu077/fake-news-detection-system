@@ -1,24 +1,44 @@
 # AI-Powered Fake News Detection System
+# Version 2.0
 
 def check_news(news):
-    news = news.lower()
 
-    suspicious_words = ["shocking", "secret", "unbelievable", "miracle"]
+    news = news.strip().lower()
+
+    suspicious_words = [
+        "shocking",
+        "secret",
+        "unbelievable",
+        "miracle",
+        "guaranteed",
+        "click here",
+        "you won't believe"
+    ]
+
+    found_words = []
 
     for word in suspicious_words:
         if word in news:
-            return "Warning: This news may need further verification."
+            found_words.append(word)
 
-    return "No suspicious keywords found. Verify the source."
+    if len(found_words) > 0:
+        print("\nWarning: Suspicious wording detected!")
+        print("Words found:", found_words)
+        print("Please verify this news using reliable sources.")
+
+    else:
+        print("\nNo suspicious keywords detected.")
+        print("Always verify news using reliable sources.")
 
 
-print("================================")
-print("   FAKE NEWS DETECTION SYSTEM")
-print("================================")
+print("==============================")
+print("  FAKE NEWS DETECTION SYSTEM")
+print("==============================")
 
-news = input("Enter a news headline: ")
+news = input("\nEnter a news headline: ")
 
-result = check_news(news)
+if news.strip() == "":
+    print("Error: Please enter a news headline.")
 
-print("\nAnalysis Result:")
-print(result)
+else:
+    check_news(news)
